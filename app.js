@@ -367,14 +367,14 @@
   });
 
   /* ---------- Arranque ---------- */
-  function route() {
-    const h = location.hash;
+  function route(h = location.hash) {
     if (h === '#instalacion') { if (S.view !== 'panel') showView('panel'); return; }
     const n = parseInt((h.match(/^#organizador-(\d)$/) || [])[1], 10) || 1;
     if (S.view !== 'org' || n !== S.step) { showView('org'); go(n); }
   }
+  const startHash = location.hash;
   showView('org');
   go(1);
-  route();
-  addEventListener('hashchange', route);
+  route(startHash);
+  addEventListener('hashchange', () => route());
 })();

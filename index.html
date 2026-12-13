@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Prototipo navegable de KickOn: la app del organizador en siete pasos y el panel web de la instalación.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KickOn, prototipo de alta fidelidad</title>
+<meta name="claude:search" content="Prototipo navegable de KickOn, un servicio que garantiza partidos de fútbol 7 entre amigos. Recorre en un móvil los siete pasos del organizador (crear partido, elegir campo, compartir por WhatsApp, semáforo de pagos, banquillo de suplentes, partido garantizado y valoración) y un panel web con la agenda semanal de la instalación. Estilo editorial deportivo en verde césped, hueso y terracota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+
+</head>
+<body>
+
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-star-line" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 10.5V20H4.5v-9.5zM7 10.5l4-7c1.6 0 2.6 1.2 2.2 2.8L12.6 9.5h5.6c1.4 0 2.4 1.3 2 2.6l-2 6.4c-.3 1-1.2 1.5-2.1 1.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g transform="rotate(180 12 12)"><path d="M7 10.5V20H4.5v-9.5zM7 10.5l4-7c1.6 0 2.6 1.2 2.2 2.8L12.6 9.5h5.6c1.4 0 2.4 1.3 2 2.6l-2 6.4c-.3 1-1.2 1.5-2.1 1.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5V6.5a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4.2-2 1.4a11 11 0 006.2 6.2l1.4-2 4.2 1.5v2.6c0 1-.8 1.8-1.8 1.8A16 16 0 014.8 5.3c0-1 .8-1.8 1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z M8.8 12l2.3 2.3 4.2-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9.5A3.5 3.5 0 017.5 6H19l-3-3M20 13v1.5a3.5 3.5 0 01-3.5 3.5H5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="wordmark" href="#organizador-1" aria-label="KickOn, volver al inicio">Kick<span>On</span></a>
+    <div class="views" role="tablist" aria-label="Vista del prototipo">
+      <button class="views__btn" role="tab" id="tab-org" aria-controls="view-org" data-view="org" aria-selected="true">Vista organizador <span class="views__sub">app móvil</span></button>
+      <button class="views__btn" role="tab" id="tab-panel" aria-controls="view-panel" data-view="panel" aria-selected="false">Panel instalación <span class="views__sub">web</span></button>
+    </div>
+    <nav class="steps" aria-label="Pasos del organizador">
+      <span class="steps__label" id="steps-label">Paso</span>
+      <ol class="steps__list" aria-labelledby="steps-label">
+        <li><button class="steps__btn" data-step="1" aria-label="Paso 1, crear partido">1</button></li>
+        <li><button class="steps__btn" data-step="2" aria-label="Paso 2, elegir campo">2</button></li>
+        <li><button class="steps__btn" data-step="3" aria-label="Paso 3, compartir">3</button></li>
+        <li><button class="steps__btn" data-step="4" aria-label="Paso 4, semáforo">4</button></li>
+        <li><button class="steps__btn" data-step="5" aria-label="Paso 5, banquillo">5</button></li>
+        <li><button class="steps__btn" data-step="6" aria-label="Paso 6, partido garantizado">6</button></li>
+        <li><button class="steps__btn" data-step="7" aria-label="Paso 7, valorar y repetir">7</button></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ VISTA ORGANIZADOR ============ -->
+<section class="view view--org" id="view-org" role="tabpanel" aria-labelledby="tab-org">
+  <div class="stage">
+    <aside class="caption" aria-live="polite">
+      <p class="caption__n"><span id="cap-n">1</span> de 7</p>
+      <h1 class="caption__t" id="cap-t">Crear partido</h1>
+      <p class="caption__d" id="cap-d">El organizador dice cuándo, dónde y cuántos. Sin registrarse.</p>
+      <div class="caption__nav">
+        <button class="btn btn--ghost" id="prev">Anterior</button>
+        <button class="btn btn--ghost" id="next">Siguiente</button>
+      </div>
+    </aside>
+
+    <div class="phone">
+      <div class="phone__screen">
+        <div class="status" aria-hidden="true"><span class="num">21:04</span><span class="status__notch"></span><span class="status__icons"><i></i><i></i><i></i></span></div>
+
+        <!-- 1 Crear partido -->
+        <article class="screen" data-screen="1" aria-label="Crear partido">
+          <div class="hdr">
+            <p class="hdr__bar">Nuevo partido</p>
+            <h2 class="hdr__t">¿Cuándo jugáis?</h2>
+          </div>
+          <div class="scroll">
+            <form class="fields" id="f-create" onsubmit="return false">
+              <label class="field"><span class="field__l">Día</span>
+                <select id="f-dia"><option>Jueves 17 de diciembre</option><option>Viernes 18 de diciembre</option><option>Sábado 19 de diciembre</option></select></label>
+              <label class="field"><span class="field__l">Franja horaria</span>
+                <select id="f-hora"><option>De 21:00 a 23:00</option><option>De 20:00 a 22:00</option><option>De 19:00 a 21:00</option></select></label>
+              <label class="field"><span class="field__l">Zona</span>
+                <select id="f-zona" class="field__long"><option>Las Tablas, Sanchinarro y Montecarmelo</option><option>Fuencarral y Tres Olivos</option></select></label>
+              <label class="field"><span class="field__l">Jugadores</span>
+                <select id="f-jug"><option>14 jugadores, fútbol 7</option></select></label>
+            </form>
+            <p class="note"><svg class="ic"><use href="#i-shield"/></svg>Tardas menos de un minuto. No hace falta registrarse para crear el primer partido.</p>
+          </div>
+          <div class="dock"><button class="btn btn--cta" data-go="2">Buscar campo libre</button></div>
+        </article>
+
+        <!-- 2 Elegir campo -->
+        <article class="screen" data-screen="2" aria-label="Elegir campo">
+          <div class="hdr hdr--s">
+            <p class="hdr__bar"><button class="hdr__back" data-go="1" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button>Jueves 17, 21:00</p>
+            <h2 class="hdr__t">Campos libres</h2>
+          </div>
+          <div class="scroll">
+            <p class="lede">Tres instalaciones de tu zona tienen hueco. El precio es el que publican ellas.</p>
+            <div class="skeleton" id="sk" aria-hidden="true"><i></i><i></i><i></i></div>
+            <fieldset class="pitches" id="pitches"><legend class="visually-hidden">Elige campo</legend></fieldset>
+          </div>
+          <div class="dock"><button class="btn btn--cta" data-go="3">Reservar y crear enlace</button></div>
+        </article>
+
+        <!-- 3 Compartir -->
+        <article class="screen" data-screen="3" aria-label="Compartir en WhatsApp">
+          <div class="hdr hdr--s">
+            <p class="hdr__bar"><button class="hdr__back" data-go="2" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button>Partido creado</p>
+            <h2 class="hdr__t">Pásalo al grupo</h2>
+          </div>
+          <div class="scroll">
+            <p class="badge badge--ok"><svg class="ic"><use href="#i-lock"/></svg>Campo bloqueado durante 48 h</p>
+            <div class="chat" aria-label="Vista previa del mensaje">
+              <p class="chat__msg" id="chat-msg"></p>
+              <p class="chat__meta num">21:05</p>
+            </div>
+            <button class="btn btn--big" id="copy"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar enlace para WhatsApp</span></button>
+            <p class="small">Tus amigos no instalan nada: abren el enlace, confirman y pagan con Bizum, tarjeta o saldo.</p>
+          </div>
+          <div class="dock"><button class="btn btn--cta" data-go="4">Ver estado de confirmados</button></div>
+        </article>
+
+        <!-- 4 Semáforo -->
+        <article class="screen" data-screen="4" aria-label="Semáforo del partido">
+          <div class="hdr hdr--s">
+            <p class="hdr__bar"><button class="hdr__back" data-go="3" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button>Jueves 17, 21:00</p>
+            <h2 class="hdr__t">Así va el partido</h2>
+          </div>
+          <div class="scroll">
+            <div class="board">
+              <div class="light" id="light4" role="img" aria-label="Semáforo en rojo"><i data-c="red"></i><i data-c="amber"></i><i data-c="green"></i></div>
+              <div class="score">
+                <p class="score__n num" aria-live="polite"><span id="paid4">8</span><span class="score__of">/14</span></p>
+                <p class="score__l" id="state4">Faltan 6 por pagar</p>
+              </div>
+            </div>
+            <div class="segs" id="segs4" aria-hidden="true"></div>
+            <ul class="chips" id="chips4" aria-label="Han pagado"></ul>
+            <div class="row2">
+              <button class="btn btn--line" id="sim">Simular pagos de amigos</button>
+              <button class="btn btn--line" id="remind"><svg class="ic"><use href="#i-bell"/></svg>Recordar a los pendientes</button>
+            </div>
+            <p class="deadline">Fecha límite: martes 15 a las 21:00. A esa hora completamos con tu banquillo.</p>
+          </div>
+          <div class="dock"><button class="btn btn--cta" data-go="5">Completar equipo</button></div>
+        </article>
+
+        <!-- 5 Banquillo -->
+        <article class="screen" data-screen="5" aria-label="Banquillo de confianza">
+          <div class="hdr hdr--s">
+            <p class="hdr__bar"><button class="hdr__back" data-go="4" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button>Fecha límite cumplida</p>
+            <h2 class="hdr__t">Banquillo de confianza</h2>
+          </div>
+          <div class="scroll">
+            <p class="lede" id="lede5">Faltan 3 jugadores. Tú eliges quién entra, con un máximo de 3 externos.</p>
+            <p class="alert" id="alert5" hidden></p>
+            <p class="pick num" id="pick5">0 de 3 elegidos</p>
+            <ul class="bench" id="bench"></ul>
+          </div>
+          <div class="dock"><button class="btn btn--cta" id="confirm5" data-go="6" disabled>Confirmar plantilla</button></div>
+        </article>
+
+        <!-- 6 Garantizado -->
+        <article class="screen" data-screen="6" aria-label="Partido garantizado">
+          <div class="hdr hdr--s hdr--win">
+            <p class="hdr__bar">Jueves 17, 21:00</p>
+            <h2 class="hdr__t">Partido garantizado</h2>
+          </div>
+          <div class="scroll">
+            <div class="board board--win">
+              <div class="light" role="img" aria-label="Semáforo en verde"><i></i><i></i><i data-c="green" class="on"></i></div>
+              <div class="score">
+                <p class="score__n num"><span>14</span><span class="score__of">/14</span></p>
+                <p class="score__l score__l--win">¡Se juega!</p>
+              </div>
+            </div>
+            <dl class="ledger">
+              <div><dt>Pista</dt><dd class="num" id="pista6">70,00 €</dd></div>
+              <div><dt>Pagado por los 14</dt><dd><span class="badge badge--ok badge--s"><svg class="ic"><use href="#i-check"/></svg>Completo</span></dd></div>
+              <div><dt>Tú adelantas</dt><dd class="num ledger__zero">0,00 €</dd></div>
+            </dl>
+            <p class="guarantee"><svg class="ic"><use href="#i-shield"/></svg><span>Si alguien se borra antes de las 19:00, entra automáticamente el siguiente suplente aprobado del banquillo.</span></p>
+          </div>
+          <div class="dock"><button class="btn btn--cta" data-go="7">Terminar partido</button></div>
+        </article>
+
+        <!-- 7 Valorar -->
+        <article class="screen" data-screen="7" aria-label="Valorar y repetir">
+          <div class="hdr hdr--s">
+            <p class="hdr__bar">Partido jugado</p>
+            <h2 class="hdr__t">¿Qué tal ha ido?</h2>
+          </div>
+          <div class="scroll">
+            <fieldset class="stars" id="stars"><legend>Valora el partido</legend></fieldset>
+            <div class="rate">
+              <p class="rate__t">Los del banquillo</p>
+              <ul class="rate__list" id="rate7"></ul>
+            </div>
+            <label class="fixed"><input type="checkbox" id="fixed"><span><strong>Partido fijo</strong><span>Repetir cada jueves a las 21:00 con el mismo grupo.</span></span></label>
+          </div>
+          <div class="dock"><button class="btn btn--cta" id="again">Crear otro partido</button></div>
+        </article>
+
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PANEL INSTALACIÓN ============ -->
+<section class="view view--panel" id="view-panel" role="tabpanel" aria-labelledby="tab-panel">
+  <div class="phead">
+    <div class="container phead__in">
+      <div>
+        <h1 class="phead__t">Colegio Estudiantes Las Tablas</h1>
+        <p class="phead__s">Semana del 14 al 20 de diciembre</p>
+      </div>
+      <button class="btn btn--cta btn--panel" id="publish">Publicar huecos de la semana</button>
+    </div>
+  </div>
+  <div class="container">
+    <dl class="kpis">
+      <div class="kpi kpi--kick"><dt>Reservas KickOn</dt><dd class="num"><span id="k-res">3</span></dd><p class="kpi__s num"><span id="k-eur">210</span> € asegurados</p></div>
+      <div class="kpi"><dt>Huecos libres</dt><dd class="num"><span id="k-free">22</span></dd><p class="kpi__s">Visibles para organizadores</p></div>
+      <div class="kpi"><dt>Bloqueados</dt><dd class="num"><span id="k-blk">10</span></dd><p class="kpi__s">Alquileres por teléfono</p></div>
+      <div class="kpi"><dt>Ocupación</dt><dd class="num"><span id="k-occ">37</span> %</dd><p class="kpi__s num">de 35 franjas</p></div>
+    </dl>
+
+    <div class="work">
+      <div class="agenda">
+        <div class="agenda__top">
+          <h2 class="agenda__t">Agenda del campo de fútbol 7</h2>
+          <ul class="legend" aria-label="Leyenda">
+            <li><i class="sw sw--free"></i>Libre</li><li><i class="sw sw--blk"></i>Bloqueado</li><li><i class="sw sw--kick"></i>Reserva KickOn</li>
+          </ul>
+        </div>
+        <p class="agenda__hint">Toca un hueco libre para bloquearlo. Toca una reserva para ver el detalle.</p>
+        <table class="grid" id="grid">
+          <caption class="visually-hidden">Franjas de 18:00 a 22:00, de lunes a domingo</caption>
+        </table>
+      </div>
+
+      <aside class="side" id="side" aria-live="polite">
+        <div class="side__empty" id="side-empty">
+          <p class="side__et">Ninguna reserva seleccionada</p>
+          <p class="side__ed">Elige una celda naranja de la agenda para ver quién juega y cuánto se te abona.</p>
+        </div>
+        <div class="side__card" id="side-card" hidden></div>
+      </aside>
+    </div>
+
+    <p class="roadmap"><svg class="ic"><use href="#i-phone"/></svg><span><strong>Segunda fase.</strong> Un asistente telefónico con IA atenderá las llamadas y bloqueará aquí las reservas automáticamente.</span></p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot"><p>Prototipo de alta fidelidad de KickOn. Nombres, campos y precios de ejemplo.</p></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

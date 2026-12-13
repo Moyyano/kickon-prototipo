@@ -1,3 +1,5 @@
+<p align="center"><img src="logo-kickon.png" alt="KickOn" width="320"></p>
+
 # KickOn: prototipo de alta fidelidad
 
 Prototipo navegable de KickOn, un servicio que garantiza partidos de fútbol 7 entre amigos: el partido se juega, con campo y con los catorce.

@@ -8,10 +8,13 @@
 
   /* ---------- Datos de ejemplo ---------- */
   const FIELDS = [
-    { id: 'norte', name: 'Campo Norte Las Tablas', price: 70, meta: ['1,2 km', 'Césped artificial', 'Vestuarios', '21:00'] },
-    { id: 'monte', name: 'Club Montecarmelo', price: 76, meta: ['2,8 km', 'Césped artificial', '21:30'] },
-    { id: 'sanchi', name: 'Polideportivo Sanchinarro', price: 52, meta: ['3,1 km', 'Municipal', '22:00'] },
+    { id: 'colegio', name: 'Colegio Estudiantes Las Tablas', price: 70, km: '1,2 km', code: 'TABLAS', img: 'img/colegio.jpg', meta: ['Césped artificial', 'Vestuarios'] },
+    { id: 'monte', name: 'Club Montecarmelo', price: 76, km: '2,8 km', code: 'MONTE', img: 'img/montecarmelo.jpg', meta: ['Césped artificial', 'Vestuarios'] },
+    { id: 'sanchi', name: 'Polideportivo Sanchinarro', price: 52, km: '3,1 km', code: 'SANCHI', img: 'img/sanchinarro.jpg', meta: ['Municipal', 'Césped artificial'] },
   ];
+  // Hoy es lunes 14 de diciembre: se puede jugar de mañana al sábado
+  const WEEK = [['Sáb', 12, 'sábado'], ['Dom', 13, 'domingo'], ['Lun', 14, 'lunes'], ['Mar', 15, 'martes'], ['Mié', 16, 'miércoles'], ['Jue', 17, 'jueves'], ['Vie', 18, 'viernes'], ['Sáb', 19, 'sábado']];
+  const PLAY_DAYS = [3, 4, 5, 6, 7].map((i, k) => ({ i, d: WEEK[i][0], n: WEEK[i][1], long: WEEK[i][2], rel: k === 0 ? 'Mañana' : k === 1 ? 'Pasado' : WEEK[i][0] }));
   const FEE = 0.5, PLAYERS = 14, MAX_BENCH = 3, COMMISSION = 0.08;
   const PAID0 = ['Jorge M.', 'Nacho F.', 'Marcos', 'Alberto', 'Manu', 'Dani', 'Sergio', 'Pablo'];
   const PAID_MORE = ['Gabriel', 'Hugo', 'Raúl', 'Óscar', 'Rubén', 'Adrián'];
@@ -22,8 +25,8 @@
     { id: 'diego', n: 'Diego P.', ini: 'DP', pos: 'Delantero', cls: 'del', lvl: 'Nivel alto', games: 41, rt: '4,9', link: 'Juega con Marcos' },
   ];
   const CAPTIONS = [
-    ['Crear partido', 'El organizador dice cuándo, dónde y cuántos. Sin registrarse.'],
-    ['Elegir campo', 'Los campos los publican las instalaciones. El precio por jugador se ve antes de reservar.'],
+    ['Polideportivos cerca de ti', 'El organizador ve las instalaciones de su zona y elige una. Sin registrarse.'],
+    ['Día y hora', 'Elige el día y una de las horas que la instalación tiene libres. El precio por jugador se ve antes de reservar.'],
     ['Compartir en WhatsApp', 'Un enlace para el grupo. Cada uno confirma y paga su parte.'],
     ['Semáforo del partido', 'El organizador ve quién ha pagado sin tener que perseguir a nadie.'],
     ['Banquillo de confianza', 'Si faltan jugadores, el organizador decide quién entra.'],
@@ -36,7 +39,7 @@
 
   /* ---------- Estado compartido ---------- */
   const S = {
-    view: 'org', step: 1, field: 'norte', paid: PAID0.length,
+    view: 'org', step: 1, field: 'colegio', day: 5, hour: 21, paid: PAID0.length,
     accepted: [], rejected: [], favs: [], rating: 0, thumbs: {}, fixed: false,
     cells: {}, selected: null,
   };
@@ -48,6 +51,17 @@
   }));
 
   const field = () => FIELDS.find((f) => f.id === S.field);
+  const pd = () => PLAY_DAYS.find((x) => x.i === S.day);
+  const end = (h) => String((h + 2) % 24).padStart(2, '0') + ':00';
+  const cap = (t) => t[0].toUpperCase() + t.slice(1);
+  const when = () => cap(pd().long) + ' ' + pd().n + ', ' + S.hour + ':00';
+  // Horas libres: las del Colegio salen de su agenda en el panel; las demás son de ejemplo
+  function isFree(fid, dayIdx, h) {
+    const day = WEEK[dayIdx];
+    if (day[0] === 'Jue' && h === 21) return true;
+    if (fid === 'colegio') return S.cells[day[0] + '-' + h] === 'free';
+    return (h + day[1] + fid.length) % 3 !== 0;
+  }
   const perPlayer = (f) => Math.round((f.price / PLAYERS) * 100) / 100;
   const paidNames = () => PAID0.concat(PAID_MORE).slice(0, S.paid);
   const needed = () => Math.max(0, PLAYERS - S.paid);
@@ -104,42 +118,77 @@
     $('#cap-d').textContent = CAPTIONS[S.step - 1][1];
     $('#prev').disabled = S.step === 1;
     $('#next').disabled = S.step === 7;
-    ({ 2: enter2, 3: render3, 4: render4, 5: render5, 6: render6, 7: render7 })[S.step]?.();
+    if (S.step >= 3) ensureWhen();
+    if (S.hour) {
+      $$('.js-when').forEach((el) => { el.textContent = when(); });
+      const dl = WEEK[S.day - 2];
+      $('#deadline4').textContent = 'Fecha límite: ' + dl[2] + ' ' + dl[1] + ' a las ' + S.hour + ':00. A esa hora completamos con tu banquillo.';
+      $('#fixed-t').textContent = 'Repetir cada ' + pd().long + ' a las ' + S.hour + ':00 con el mismo grupo.';
+    }
+    ({ 1: render1, 2: render2, 3: render3, 4: render4, 5: render5, 6: render6, 7: render7 })[S.step]?.();
     syncSteps();
     setHash();
     const sc = $(`.screen[data-screen="${S.step}"] .scroll`);
     if (sc) sc.scrollTop = 0;
   }
 
-  /* ---------- 2 · Campos ---------- */
-  function render2() {
-    const fs = $('#pitches');
-    fs.innerHTML = '<legend class="visually-hidden">Elige campo</legend>' + FIELDS.map((f) => {
-      const pp = perPlayer(f);
-      return `<label class="pitch">
-        <input type="radio" name="pitch" value="${f.id}" ${f.id === S.field ? 'checked' : ''}>
-        <span class="pitch__top"><span class="pitch__n">${f.name}</span><span class="pitch__p">${f.price} €</span></span>
-        <ul class="meta">${f.meta.map((m) => `<li>${m}</li>`).join('')}</ul>
-        <p class="split">${eur(pp)} de pista + ${eur(FEE)} de gestión = <strong>${eur(pp + FEE)} por jugador</strong></p>
-        <span class="badge badge--ok badge--s">${icon('i-shield')}Garantía de partido incluida</span>
-      </label>`;
+  /* ---------- 1 · Polideportivos cerca de ti ---------- */
+  function render1() {
+    $('#venues').innerHTML = FIELDS.map((f) => {
+      const libres = PLAY_DAYS.reduce((acc, x) => acc + HOURS.filter((h) => isFree(f.id, x.i, h)).length, 0);
+      return '<li><button class="venue" data-venue="' + f.id + '">'
+        + '<span class="venue__img"><img src="' + f.img + '" alt="" width="960" height="480" loading="lazy"><span class="photo-tag">Foto de ejemplo</span></span>'
+        + '<span class="venue__b">'
+        + '<span class="pitch__top"><span class="pitch__n">' + f.name + '</span><span class="pitch__p">' + f.price + ' €</span></span>'
+        + '<span class="meta"><span>' + f.km + '</span>' + f.meta.map((m) => '<span>' + m + '</span>').join('') + '</span>'
+        + '<span class="venue__free">' + libres + ' horas libres esta semana</span>'
+        + '</span></button></li>';
     }).join('');
-    $$('input', fs).forEach((i) => i.addEventListener('change', () => { S.field = i.value; }));
   }
-  let loaded2 = false;
-  function enter2() {
-    const sc = $('.screen[data-screen="2"] .scroll');
+  $('#venues').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-venue]');
+    if (!btn) return;
+    S.field = btn.dataset.venue;
+    if (S.hour && !isFree(S.field, S.day, S.hour)) S.hour = null;
+    go(2);
+  });
+
+  /* ---------- 2 · Día y hora ---------- */
+  function render2() {
+    const f = field();
+    $('#venue-t').textContent = f.name;
+    $('#venue-img').src = f.img;
+    $('#days').innerHTML = '<legend class="q">¿Qué día queréis jugar?</legend>' + PLAY_DAYS.map((x) =>
+      '<label class="day"><input type="radio" name="day" value="' + x.i + '"' + (x.i === S.day ? ' checked' : '') + '><span class="day__r">' + x.rel + '</span><span class="day__n num">' + x.d + ' ' + x.n + '</span></label>').join('');
+    $('#slots').innerHTML = '<legend class="q">Horas libres</legend>' + HOURS.map((h) => {
+      const free = isFree(f.id, S.day, h);
+      return '<label class="slot' + (free ? '' : ' slot--off') + '"><input type="radio" name="slot" value="' + h + '"' + (h === S.hour ? ' checked' : '') + (free ? '' : ' disabled') + '><span class="num">' + h + ':00</span><span class="slot__s">' + (free ? 'a ' + end(h) : 'Ocupado') + '</span></label>';
+    }).join('');
+    const pp = perPlayer(f), btn = $('#book2');
+    $('#split2').innerHTML = S.hour
+      ? cap(pd().long) + ' ' + pd().n + ', de ' + S.hour + ':00 a ' + end(S.hour) + '. ' + eur(pp) + ' de pista + ' + eur(FEE) + ' de gestión = <strong>' + eur(pp + FEE) + ' por jugador</strong>'
+      : 'Elige una hora libre para ver el precio por jugador.';
+    btn.disabled = !S.hour;
+    btn.textContent = S.hour ? 'Reservar y crear enlace' : 'Elige una hora';
+  }
+  $('#days').addEventListener('change', (e) => {
+    S.day = +e.target.value;
+    if (S.hour && !isFree(S.field, S.day, S.hour)) S.hour = null;
     render2();
-    if (loaded2 || reduce) { sc.classList.remove('is-loading'); return; }
-    sc.classList.add('is-loading');
-    setTimeout(() => { sc.classList.remove('is-loading'); loaded2 = true; }, 700);
-  }
+    $('#days input[value="' + S.day + '"]')?.focus();
+  });
+  $('#slots').addEventListener('change', (e) => {
+    S.hour = +e.target.value;
+    render2();
+    $('#slots input[value="' + S.hour + '"]')?.focus();
+  });
+  function ensureWhen() { if (!S.hour) S.hour = HOURS.find((h) => isFree(S.field, S.day, h)) || 21; }
 
   /* ---------- 3 · Compartir ---------- */
-  const link = () => `kickon.app/p/J17-${S.field === 'norte' ? 'TABLAS' : S.field === 'monte' ? 'MONTE' : 'SANCHI'}`;
+  const link = () => 'kickon.app/p/' + pd().d[0] + pd().n + '-' + field().code;
   function render3() {
     const f = field();
-    $('#chat-msg').innerHTML = `Partido el jueves 17 de diciembre, de 21:00 a 23:00, en ${f.name}. Somos 14 y sale a <strong>${eur(perPlayer(f) + FEE)}</strong> cada uno. Confirma y paga aquí:<br><a href="#organizador-4">${link()}</a>`;
+    $('#chat-msg').innerHTML = `Partido el ${pd().long} ${pd().n} de diciembre, de ${S.hour}:00 a ${end(S.hour)}, en ${f.name}. Somos 14 y sale a <strong>${eur(perPlayer(f) + FEE)}</strong> cada uno. Confirma y paga aquí:<br><a href="#organizador-4">${link()}</a>`;
     const b = $('#copy');
     b.classList.remove('is-done');
     $('span', b).textContent = 'Copiar enlace para WhatsApp';
@@ -266,13 +315,12 @@
   });
   $('#fixed').addEventListener('change', (e) => {
     S.fixed = e.target.checked;
-    toast(S.fixed ? 'Partido fijo: cada jueves a las 21:00 te lo dejamos montado.' : 'Partido fijo desactivado.');
+    toast(S.fixed ? 'Partido fijo: cada ' + pd().long + ' a las ' + S.hour + ':00 te lo dejamos montado.' : 'Partido fijo desactivado.');
   });
   $('#again').addEventListener('click', () => {
     Object.assign(S, { paid: PAID0.length, accepted: [], rejected: [], rating: 0, thumbs: {} });
-    loaded2 = false;
     go(1);
-    toast(S.fixed ? 'Listo. El jueves que viene ya está en marcha.' : 'Nuevo partido.');
+    toast(S.fixed ? 'Listo. El ' + pd().long + ' que viene ya está en marcha.' : 'Nuevo partido.');
   });
 
   /* ---------- Panel de la instalación ---------- */
@@ -313,7 +361,7 @@
     const rosterNames = ours ? paidNames().concat(S.step >= 6 ? benchPlayed().map((c) => c.n) : []).concat(Array(PLAYERS).fill('Pendiente')).slice(0, PLAYERS) : team;
     const done = paid >= PLAYERS;
     card.innerHTML = `
-      <div class="side__h"><p>Reserva KickOn</p><h3>${day[2][0].toUpperCase() + day[2].slice(1)} ${day[1]}, ${h}:00 a ${+h + 2}:00</h3></div>
+      <div class="side__h"><p>Reserva KickOn</p><h3>${day[2][0].toUpperCase() + day[2].slice(1)} ${day[1]}, ${h}:00 a ${end(+h)}</h3></div>
       <div class="side__b">
         <dl>
           <div class="side__row"><dt>Organizador</dt><dd>${org}</dd></div>

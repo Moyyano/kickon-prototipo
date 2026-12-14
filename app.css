@@ -314,3 +314,37 @@ main { flex: 1; }
   .grid { min-width: 640px; }
 }
 @media (max-width: 26rem) { .phone { width: 100%; } .views__sub { display: none; } }
+
+/* ---------- 1 · Polideportivos cerca de ti ---------- */
+.venues { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-sm); }
+.venue { display: block; width: 100%; text-align: left; font: inherit; color: inherit; padding: 0; overflow: hidden; background: var(--color-card); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.venue:hover { border-color: var(--color-accent); }
+.venue:active { transform: scale(0.99); }
+.venue:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.venue__img { position: relative; display: block; aspect-ratio: 2 / 1; background: var(--color-paper-2); }
+.venue__img img, .hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.venue__b { display: block; padding: var(--space-sm) var(--space-md) var(--space-md); }
+.venue .meta { margin-bottom: var(--space-xs); }
+.venue .meta span { font-size: var(--text-xs); color: var(--color-ink-2); background: var(--color-paper-2); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); }
+.venue__free { display: inline-block; font-size: var(--text-xs); font-weight: 700; color: var(--color-ok-ink); background: var(--color-ok-soft); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); }
+.photo-tag { position: absolute; right: var(--space-xs); bottom: var(--space-xs); font-size: 10px; font-weight: 600; color: var(--color-card); background: rgba(0, 0, 0, 0.55); padding: 2px 8px; border-radius: var(--radius-pill); }
+
+/* ---------- 2 · Día y hora ---------- */
+.hero { position: relative; margin: 0 0 var(--space-md); border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 2 / 1; background: var(--color-paper-2); }
+.days, .slots { border: 0; margin: 0 0 var(--space-md); padding: 0; display: grid; gap: var(--space-xs); }
+.days { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.q { font-weight: 800; font-size: var(--text-md); color: var(--color-ink); margin-bottom: var(--space-xs); padding: 0; }
+.day, .slot { position: relative; display: grid; justify-items: center; gap: 2px; padding: var(--space-xs) 2px; background: var(--color-card); border: 1px solid var(--color-rule); border-radius: var(--radius-field); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.day input, .slot input { position: absolute; opacity: 0; pointer-events: none; }
+.day:hover, .slot:hover { border-color: var(--color-ink-2); }
+.day:has(input:checked), .slot:has(input:checked) { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-card); }
+.day:has(input:focus-visible), .slot:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.day__r { font-size: 11px; font-weight: 600; opacity: 0.8; }
+.day__n { font-size: var(--text-sm); font-weight: 800; }
+.slot .num { font-size: var(--text-md); font-weight: 800; }
+.slot__s { font-size: 11px; opacity: 0.8; }
+.slot--off { cursor: not-allowed; background: var(--color-paper-2); color: var(--color-muted); }
+.slot--off:hover { border-color: var(--color-rule); }
+.slot--off .num { text-decoration: line-through; font-weight: 600; }
+.split--box { background: var(--color-card); border: 1px dashed var(--color-rule); border-radius: var(--radius-field); padding: var(--space-sm) var(--space-md); }

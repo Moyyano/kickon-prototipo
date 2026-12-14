@@ -28,7 +28,7 @@
     ['Polideportivos cerca de ti', 'El organizador ve las instalaciones de su zona y elige una. Sin registrarse.'],
     ['Día y hora', 'Elige el día y una de las horas que la instalación tiene libres. El precio por jugador se ve antes de reservar.'],
     ['Compartir en WhatsApp', 'Un enlace para el grupo. Cada uno confirma y paga su parte.'],
-    ['Semáforo del partido', 'El organizador ve quién ha pagado sin tener que perseguir a nadie.'],
+    ['Así va el partido', 'El organizador ve quién ha pagado sin tener que perseguir a nadie.'],
     ['Banquillo de confianza', 'Si faltan jugadores, el organizador decide quién entra.'],
     ['Partido garantizado', 'El campo lo pagan los catorce. El organizador no adelanta nada.'],
     ['Valorar y repetir', 'La valoración alimenta el banquillo y el partido fijo crea el hábito.'],
@@ -203,12 +203,9 @@
     toast('Enlace copiado. Pégalo en el grupo de WhatsApp.');
   });
 
-  /* ---------- 4 · Semáforo ---------- */
-  function lightState(n) { return n >= PLAYERS ? 'green' : n >= 10 ? 'amber' : 'red'; }
+  /* ---------- 4 · Así va el partido ---------- */
   function render4(animate) {
-    const n = S.paid, st = lightState(n);
-    $$('#light4 i').forEach((i) => i.classList.toggle('on', i.dataset.c === st));
-    $('#light4').setAttribute('aria-label', `Semáforo en ${st === 'red' ? 'rojo' : st === 'amber' ? 'ámbar' : 'verde'}`);
+    const n = S.paid;
     animate ? countTo($('#paid4'), n) : ($('#paid4').textContent = n);
     $('#state4').textContent = n >= PLAYERS ? 'Plantilla completa' : `Faltan ${PLAYERS - n} por pagar`;
     $('#segs4').innerHTML = Array.from({ length: PLAYERS }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
@@ -240,7 +237,7 @@
       : `Faltan ${need} ${need === 1 ? 'jugador' : 'jugadores'}. Tú eliges quién entra, con un máximo de ${MAX_BENCH} externos.`;
     alert.hidden = !over;
     if (over) {
-      alert.innerHTML = `Faltan ${need} y el banquillo cubre como máximo ${MAX_BENCH}. Pide a tu grupo que pague o el partido se cancela y nadie paga.<br><button class="btn btn--line" data-go="4">Volver al semáforo</button>`;
+      alert.innerHTML = `Faltan ${need} y el banquillo cubre como máximo ${MAX_BENCH}. Pide a tu grupo que pague o el partido se cancela y nadie paga.<br><button class="btn btn--line" data-go="4">Volver al marcador</button>`;
     }
     const want = Math.min(need, MAX_BENCH);
     S.accepted = S.accepted.slice(0, want);

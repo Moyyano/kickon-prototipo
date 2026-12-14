@@ -1,6 +1,6 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: custom · idea: "el marcador del partido manda: todo empuja de 8/14 a 14/14" · vibe: "clubhouse editorial, cálido, revista deportiva, césped" · hero: el marcador con semáforo
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · idea: "el marcador del partido manda: todo empuja de 8/14 a 14/14" · vibe: "clubhouse editorial, cálido, revista deportiva, césped" · hero: el marcador
  * paper: #F7F5EE hueso · accent: #F25C2A terracota · display: Plus Jakarta Sans · body: Plus Jakarta Sans (paleta y tipo dados por el equipo)
- * nav: barra superior fija en césped con dos vistas y pasos 1 a 7 · signature: el marcador con semáforo que va de 8/14 a 14/14 · states: cargando (campos), vacío (detalle de reserva), error (faltan más de 3 en el banquillo), completo
+ * nav: barra superior fija en césped con dos vistas y pasos 1 a 7 · signature: el marcador que va de 8/14 a 14/14 · states: cargando (campos), vacío (detalle de reserva), error (faltan más de 3 en el banquillo), completo
  * axes: light/grotesk-heavy/warm · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, la paleta la fija el equipo; el argumento va en el marcador como objeto central de cada paso */
 /* Hallmark · waive 11 · el equipo pide un marco de smartphone con notch y barra inferior · es un prototipo de app móvil que se presenta en la memoria y en clase */
@@ -137,14 +137,8 @@ main { flex: 1; }
 .chat__msg a { color: var(--color-link); font-weight: 700; }
 .chat__meta { text-align: right; font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
 
-/* 4 · Marcador y semáforo (firma) */
+/* 4 · Marcador (firma) */
 .board { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-md); background: var(--color-card); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-.light { display: grid; gap: var(--space-xs); padding: var(--space-xs); border-radius: var(--radius-pill); background: var(--color-bezel); }
-.light i { width: 24px; height: 24px; border-radius: 50%; background: var(--color-light-off); opacity: .35; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-.light i.on { opacity: 1; transform: scale(1.06); }
-.light i.on[data-c="red"] { background: var(--color-red); }
-.light i.on[data-c="amber"] { background: var(--color-amber); }
-.light i.on[data-c="green"] { background: var(--color-ok); }
 .score__n { font-size: var(--text-score); font-weight: 800; line-height: .95; letter-spacing: -0.04em; color: var(--color-pitch); }
 .score__of { font-size: .45em; color: var(--color-muted); letter-spacing: 0; }
 .score__l { font-weight: 700; margin-top: var(--space-xs); color: var(--color-ink-2); }

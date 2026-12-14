@@ -5,7 +5,7 @@
 <meta name="description" content="Prototipo navegable de KickOn: la app del organizador en siete pasos y el panel web de la instalación.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KickOn, prototipo de alta fidelidad</title>
-<meta name="claude:search" content="Prototipo navegable de KickOn, un servicio que garantiza partidos de fútbol 7 entre amigos. Recorre en un móvil los siete pasos del organizador (ver los polideportivos cercanos, elegir día y hora libre, compartir por WhatsApp, semáforo de pagos, banquillo de suplentes, partido garantizado y valoración) y un panel web con la agenda semanal de la instalación. Estilo editorial deportivo en verde césped, hueso y terracota.">
+<meta name="claude:search" content="Prototipo navegable de KickOn, un servicio que garantiza partidos de fútbol 7 entre amigos. Recorre en un móvil los siete pasos del organizador (ver los polideportivos cercanos, elegir día y hora libre, compartir por WhatsApp, marcador de pagos, banquillo de suplentes, partido garantizado y valoración) y un panel web con la agenda semanal de la instalación. Estilo editorial deportivo en verde césped, hueso y terracota.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -43,7 +43,7 @@
         <li><button class="steps__btn" data-step="1" aria-label="Paso 1, polideportivos cerca de ti">1</button></li>
         <li><button class="steps__btn" data-step="2" aria-label="Paso 2, día y hora">2</button></li>
         <li><button class="steps__btn" data-step="3" aria-label="Paso 3, compartir">3</button></li>
-        <li><button class="steps__btn" data-step="4" aria-label="Paso 4, semáforo">4</button></li>
+        <li><button class="steps__btn" data-step="4" aria-label="Paso 4, así va el partido">4</button></li>
         <li><button class="steps__btn" data-step="5" aria-label="Paso 5, banquillo">5</button></li>
         <li><button class="steps__btn" data-step="6" aria-label="Paso 6, partido garantizado">6</button></li>
         <li><button class="steps__btn" data-step="7" aria-label="Paso 7, valorar y repetir">7</button></li>
@@ -116,15 +116,14 @@
           <div class="dock"><button class="btn btn--cta" data-go="4">Ver estado de confirmados</button></div>
         </article>
 
-        <!-- 4 Semáforo -->
-        <article class="screen" data-screen="4" aria-label="Semáforo del partido">
+        <!-- 4 Así va el partido -->
+        <article class="screen" data-screen="4" aria-label="Así va el partido">
           <div class="hdr hdr--s">
             <p class="hdr__bar"><button class="hdr__back" data-go="3" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><span class="js-when">Jueves 17, 21:00</span></p>
             <h2 class="hdr__t">Así va el partido</h2>
           </div>
           <div class="scroll">
             <div class="board">
-              <div class="light" id="light4" role="img" aria-label="Semáforo en rojo"><i data-c="red"></i><i data-c="amber"></i><i data-c="green"></i></div>
               <div class="score">
                 <p class="score__n num" aria-live="polite"><span id="paid4">8</span><span class="score__of">/14</span></p>
                 <p class="score__l" id="state4">Faltan 6 por pagar</p>
@@ -164,7 +163,6 @@
           </div>
           <div class="scroll">
             <div class="board board--win">
-              <div class="light" role="img" aria-label="Semáforo en verde"><i></i><i></i><i data-c="green" class="on"></i></div>
               <div class="score">
                 <p class="score__n num"><span>14</span><span class="score__of">/14</span></p>
                 <p class="score__l score__l--win">¡Se juega!</p>
